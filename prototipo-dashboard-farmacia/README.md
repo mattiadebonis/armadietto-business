@@ -1,66 +1,140 @@
-# Prototipo della dashboard della farmacia
+# Come funziona il Banco digitale
 
-Prototipo cliccabile della dashboard web per il farmacista: un solo file, `index.html`, senza dipendenze da installare. I dati sono di esempio (Farmacia Rossi, pazienti inventati).
+Il Banco digitale è uno strato che si appoggia al WhatsApp Business della farmacia. I pazienti scrivono alla farmacia come fanno già. Claude legge le chat, capisce cosa chiedono e le mette in ordine. Al farmacista propone la risposta e il passo successivo: è lui che decide e invia.
 
-## Cosa contiene
+## Perché si parte da WhatsApp
 
-È l'interprete delle chat della farmacia. I messaggi dei pazienti arrivano soprattutto da WhatsApp, in parte dall'app e dal link. Claude li legge e propone dove smistarli, con i dati già pronti; la farmacista decide con un clic, e Claude non invia niente da solo. L'obiettivo è mostrare le chat senza fare rumore.
+I farmacisti ci hanno detto che i pazienti installano le app a fatica e le usano poco. WhatsApp invece lo usano già tutti, anche gli anziani e i figli che li assistono. Partire da lì ha tre vantaggi:
 
-A sinistra c'è il menu con il nome della farmacia e le sezioni di ogni momento, **In arrivo**, **Ordini**, **Consulti** e **Prestazioni**; in fondo, sotto «Gestione», ci sono **Pazienti**, **Servizi** e **Campagne**, e sotto ancora il farmacista collegato. Ogni voce ha il suo numero in grigio e un pallino arancione solo se lì c'è qualcosa in ritardo. La pagina si apre su Ordini. Sotto i 900 px il menu diventa una barra in alto.
+- il paziente non deve installare niente, né imparare uno strumento nuovo;
+- la farmacia non deve convincere nessuno prima di vedere un risultato;
+- in farmacia le chat arrivano già, oggi su un telefono al banco: il Banco digitale le rende gestibili.
 
-**Accesso e firma.** Si entra scegliendo chi si è (Elena Bianchi, Andrea Neri, Sara Ricci) e scrivendo il PIN: nel prototipo va bene qualsiasi PIN di 4 cifre. In fondo al menu ci sono il nome, la firma, «Cambia» ed «Esci». Ogni messaggio al paziente parte con la firma di chi è collegato, per esempio «Dott. Neri, Farmacia Rossi»: le risposte ai consulti, i messaggi negli ordini e tutti quelli della finestra di validazione, che dice «Firmato da…».
+## Il giro di un messaggio
 
-**Messaggi al paziente sempre validati.** Quando un'operazione va comunicata al paziente (ordine verificato con il link di pagamento, ordine pronto, fattorino o rider partito, pagamento ricevuto, prenotazione confermata o annullata, certificato richiesto, farmaco DPC o mancante arrivato, pacchetto pronto, sollecito di un sospeso, promemoria «sta per finire», piano terapeutico da rinnovare, risposta pronta di Claude), l'operazione si fa subito ma il messaggio si apre in una finestra: la farmacista lo legge, lo può modificare e sceglie «Invia» o «Non inviare». Se i messaggi sono più d'uno, c'è anche «Invia tutti». Vale anche per le operazioni chieste a Claude in modalità agente.
+1. **Arriva.** Un messaggio WhatsApp entra in **In arrivo**: testo, foto della ricetta, foto della tessera sanitaria, a volte un vocale.
+2. **Claude lo legge** e capisce di cosa si tratta: una ricetta da preparare, una domanda per il farmacista, una domanda pratica (orari, prezzi), la risposta a un promemoria. Ne ricava i dati che servono: codice fiscale, NRE, ritiro o consegna, orario, chi scrive per conto di chi.
+3. **Il farmacista smista con un clic**, sull'azione proposta:
+   - una ricetta diventa un ordine in **Ordini**, nella colonna *Da verificare*;
+   - una domanda clinica diventa un **consulto**;
+   - a una domanda pratica Claude prepara la risposta.
+4. **Il lavoro va avanti** nella board degli ordini (*Da verificare*, *Da pagare*, *In preparazione*, *Pronti al banco*, *Consegne*). Ad ogni passo Claude prepara il messaggio per il paziente: link di pagamento, «è pronto», «il fattorino è partito».
+5. **Nessun messaggio parte da solo.** Ogni testo passa da una finestra di controllo, dove il farmacista può modificarlo, e parte con la firma di chi è collegato.
 
-In cima alla pagina una riga dice quante cose sono **in ritardo** («4 cose in ritardo ▾») e si apre con un clic. Raccoglie consulti che aspettano da più di un'ora, ricette per il giro delle 16, rider non prenotati, prenotazioni di oggi da confermare e pacchetti che finiscono entro 2 giorni. È l'unico segnale arancione forte della pagina.
+Su ogni elemento (ordine, consulto, ritiro, prenotazione) si vede l'ultimo messaggio che lo riguarda, come in una chat. Il farmacista capisce a che punto è senza aprire WhatsApp.
 
-- **In arrivo**: solo i messaggi nuovi, da smistare. Il lavoro poi si fa nelle altre sezioni.
-  - **Ogni messaggio:** nome, canale e ora; il messaggio intero come fumetto, con l'eventuale foto allegata; per le ricette, cosa ha letto Claude («✦ Codice fiscale letto: … · NRE letto»); in arancione solo i problemi. A destra un solo pulsante con l'azione proposta: crea l'ordine, apri come consulto, invia la risposta già scritta, chiedi di rimandare la tessera.
-  - **Risposte ai promemoria:** quando un paziente risponde al promemoria «sta per finire», la risposta arriva qui con l'azione giusta: «Preparamelo» → prepara il pacchetto o la busta; «Mi serve la ricetta» → messaggio per chiederla al medico; «Ne ho ancora» → rimanda di 7 giorni; «Portamelo a casa» → pacchetto o busta nel giro programmato.
-  - **App del paziente:** è un canale come WhatsApp. Anche gli ordini fatti dall'app arrivano qui e la farmacista li smista.
-  - **Schede:** «Da smistare» e «Smistati oggi», con dove è finito ogni messaggio.
-  - **Dettaglio:** dati preparati da Claude, controlli da fare, azione proposta e alternative, messaggio originale e storia della chat con il paziente.
-- **Ordini**: una sola board, dalla ricetta alla porta di casa: **Da verificare**, **Da pagare**, **In preparazione**, **Pronti al banco** e, come ultima colonna, **Consegne**.
-  - **Schede:** il paziente, una riga con canale, ritiro o consegna e fascia,, al massimo un'indicazione (es. «Equivalente da confermare», «Frigo», «Rider Marco», «In viaggio») e il messaggio di riferimento come fumetto. Dopo la verifica parte un link di pagamento; l'ordine si prepara solo a pagamento confermato.
-  - **Nelle stesse colonne:** i **ritiri DPC** (in arrivo dal distributore → In preparazione; arrivati → Pronti al banco), i **pacchetti mensili** da ritirare al banco (da preparare → In preparazione; pronti → Pronti al banco), i **farmaci che mancavano** e gli ordini **click & collect** di prodotti senza ricetta.
-  - **Consegne** (ultima colonna, più larga, con due sottocolonne): **Giro fattorino**, con le tappe di Luca di oggi 16–18 (obbligatorio per frigo e stupefacenti), «Affida il giro», e i pacchetti dei cronici da portare giovedì con «Programma i cronici di giovedì»; **Rider**, con il **corriere intercambiabile** (Glovo, Uber Direct, Stuart, PonyU) e pacco sigillato e anonimo. Ogni scheda dice lo stato («Pronto da affidare», «Da prenotare», «Cerco un rider», «Rider Marco», «In viaggio»); il clic apre il dettaglio, dove si sceglie chi lo porta, si prenota il rider, si segna «Consegnato al rider» o si conferma la consegna.
-- **Consulti**: consulti dei pazienti per messaggio. Nel dettaglio vengono prima **la domanda** del paziente, in grande, e **la risposta** da scrivere (con le frasi pronte); il contesto del paziente e la chat completa sono sotto, chiusi, e si aprono quando servono.
-- **Chat con il paziente**: nel dettaglio di ogni ordine e di ogni consulto c'è la storia completa della chat con quel paziente (ordini passati, consulti, messaggi), divisa per argomento, con evidenziato l'ordine o il consulto aperto.
-- **Pazienti** (Gestione): i cronici con i pacchetti mensili di dispositivi (diabete, incontinenza, stomie), i sospesi con il valore ancora aperto, le terapie condivise dall'app, i ritiri DPC, le prenotazioni e i consulti di ogni paziente.
-  - **Promemoria «sta per finire»:** in cima, quanti promemoria sono da mandare su WhatsApp e «Manda a tutti»; per ogni paziente, quelli mandati e la risposta. Il testo è neutro, senza il nome del farmaco, e parte solo a chi ha dato il consenso.
-  - **Ex ASL, la presa in carico:** i pazienti con farmaci di fascia A extra PHT passati dalla ASL alla farmacia, con il loro filtro. Ognuno ha un percorso in tre passi: «Da contattare» (con «Manda il benvenuto», messaggio da validare che non nomina il farmaco), «Benvenuto inviato» (con «Primo ritiro fatto») e «Seguito ogni mese», con il promemoria «sta per finire». Chi non ritira da più di 40 giorni è segnalato in cima («forse va in un'altra farmacia») con «Ricontattalo». Con il filtro attivo, in alto c'è il riepilogo con «Manda il benvenuto» a tutti quelli da contattare. Il margine della dispensazione convenzionale resta [da verificare]. In In arrivo, la riga di Claude dice quando chi scrive è un paziente passato dalla ASL.
-  - **Pacchetto mensile:** fornitura di 1 o 2 mesi, in DPC o forniti dalla farmacia (prezzo al pubblico meno il 18%), ritiro o consegna, con il valore calcolato. Il piano terapeutico informatizzato mostra la scadenza; se sta per scadere, si ricorda al paziente di rinnovarlo. Il riquadro «Quanto rende alla farmacia» mette a confronto le due strade: in DPC il compenso fisso; dalla farmacia il rimborso (prezzo al pubblico meno il 18%) meno il costo dal fornitore, che si scrive nel campo. Indica quale rende di più e, se il pacchetto è sull'altra, offre «Passa in DPC» o «Passa alla farmacia».
-- **Prestazioni**: chi passa al banco, diviso in «Passano oggi», «Domani» e «Da confermare». Le azioni sui ritiri DPC e sui pacchetti (preparare, avvisare, consegnare) si fanno solo nella board di **Ordini**: qui e nel dettaglio paziente c'è lo stato e «Apri in Ordini →». Ci sono gli appuntamenti per vaccini, ECG con telerefertazione, screening del colon-retto (50–69 anni, consegna del kit) e test rapidi, i ritiri DPC e i pacchetti mensili con l'orario concordato col paziente. Il promemoria «sta per finire» chiede a che ora passa, e la risposta «Preparamelo» mette il pacchetto in agenda. Ogni prenotazione mostra i requisiti (18 anni, certificato vaccinale per la dTpa) e le azioni: conferma, chiedi il certificato, fatto, annulla.
-  - **Al banco:** dove ha senso, ogni visita porta un prodotto senza ricetta da suggerire a voce (es. vaccino → vitamina C e zinco, pacchetto per il diabete → crema per i piedi, eparina → gel per i lividi). Si segna «Proposto», poi «L'ha preso» o «No». In alto, il conto dei suggerimenti proposti e presi oggi.
-- **Servizi** (Gestione): come Pazienti, con un riepilogo e il dettaglio. In cima le prestazioni fatte nel mese, quante sono da rendicontare e l'ultima rendicontazione, con «Rendiconta novembre». Per ogni servizio: requisiti, prestazioni fatte, in agenda, compenso regionale, già rendicontate e da rendicontare, e «Rendiconta» per il singolo servizio. La rendicontazione prepara la distinta per il portale della Regione e finisce nell'elenco delle rendicontazioni. Il test a pagamento, l'ECG e lo screening del colon-retto (tariffe da definire) non si rendicontano. In fondo si sceglie la **tariffa maggiorata** per le farmacie piccole o nuove (DPC € 3,88, pacchetti € 6,40), che cambia i compensi in tutta la dashboard.
-- **Campagne** (Gestione): messaggi della farmacia ai pazienti iscritti, solo a chi ha dato il consenso alle comunicazioni (separato da quello per le terapie). Sono di tre tipi.
-  - **Automatiche:** partono da sole a una data o a un gruppo di pazienti, con il testo approvato quando si attivano. Esempi: il vaccino antinfluenzale ogni anno il 1° ottobre ai pazienti dai 60 anni; lo screening del colon-retto il giorno in cui il paziente compie 50 anni. Si mettono in pausa con un clic.
-  - **Da inviare a mano:** a un gruppo, quando decide la farmacista. Mostrano destinatari, testo, invio e risultati.
-  - **Suggerimenti negli ordini:** una regola «quando l'ordine contiene… suggerisci…», per esempio antibiotico → fermenti lattici o farmaco per la pressione → misuratore. Non parte niente da solo: nel dettaglio dell'ordine compare «Puoi suggerire, senza ricetta» con «Proponi» e «Non ora». Con «Proponi», il messaggio passa dalla validazione. Se il paziente lo vuole, «Lo vuole: aggiungi» lo mette nello stesso ordine. Valgono queste regole:
-    - si suggeriscono solo prodotti senza ricetta;
-    - il suggerimento compare solo per i pazienti con il consenso alle comunicazioni;
-    - il testo non nomina il farmaco ordinato.
+### Esempio: la tessera sanitaria in foto
 
-    Ogni regola mostra quante proposte sono state fatte e quante aggiunte all'ordine. Le nuove regole si creano con «+ Nuovo suggerimento».
-- **Modalità agente**: la chat con Claude è nascosta e si apre a tutta pagina con la voce «✦ Modalità agente», in cima al menu; «Torna alla dashboard» (o Esc) la nasconde. Si scrive cosa fare e Claude fa l'operazione nella dashboard: «crea l'ordine di Carla», «rispondi a Silvia», «smista il messaggio di Gino», «manda il link a Giulia Marchetti», «avvisa Ivo», «prepara il pacchetto di Franco», «prenota il rider per Rosa». Se la richiesta vale per più cose, chiede quale. Fa solo le operazioni chieste e non dà consigli clinici. Fuori da claude.ai capisce solo i comandi sulle operazioni.
-- **Simula arrivo**: nella barra del prototipo. Fa arrivare un messaggio WhatsApp, un ordine dall'app, un consulto, una risposta a un promemoria, un pagamento, una prenotazione o una consegna DPC.
+Una figlia manda la foto della tessera sanitaria del padre: «le ricette le ha già fatte il medico».
 
-Il lavoro in background di Claude (piano di oggi e operazioni fatte da solo) per ora è spento: si riaccende mettendo `AGENT_ON = true`.
+- Claude legge il codice fiscale dalla foto e propone «Crea l'ordine».
+- L'ordine entra in *Da verificare* con la foto della tessera e il codice fiscale da copiare. Manca l'NRE, quindi il farmacista ha due strade:
+  - lo inserisce dopo averlo cercato nel gestionale;
+  - lo chiede al paziente con un clic, sempre per messaggio.
+- Il link di pagamento si può mandare solo dopo che l'NRE c'è.
+- Se la foto è sfocata e il codice non si legge, la scorciatoia in In arrivo è «Chiedi di rimandare la tessera»: un messaggio già scritto chiede una foto migliore o il codice scritto. Quando la nuova foto arriva, torna in In arrivo già letta.
+
+## Cosa fa Claude e cosa no
+
+| Claude | Il farmacista |
+| --- | --- |
+| Legge le chat e le foto, ne ricava i dati | Verifica la ricetta nel gestionale |
+| Propone dove va ogni messaggio e il passo successivo | Decide e clicca |
+| Scrive le risposte e gli avvisi per il paziente | Li controlla, li modifica e li invia con la sua firma |
+| Segnala cosa manca (NRE, codice fiscale, foto illeggibile) e cosa è in ritardo | Chiede al paziente o completa |
+
+Claude non verifica le ricette, non dà consigli clinici e non manda niente da solo.
+
+## Il menu, voce per voce
+
+A sinistra ci sono le voci del lavoro di ogni momento. In fondo, sotto **Gestione**, ci sono quelle che si aprono ogni tanto, e sotto ancora il farmacista collegato. Ogni voce mostra un numero. Un pallino arancione compare solo se lì c'è qualcosa in ritardo. In cima alla pagina una riga dice quante cose sono in ritardo e si apre con un clic.
+
+| Voce | A cosa serve | Cosa ci fa il farmacista | Perché |
+| --- | --- | --- | --- |
+| **✦ Modalità agente** | La chat con Claude a tutta pagina | Chiede in parole sue: «crea l'ordine di Carla», «avvisa Ivo», «quanti ordini ho?». Claude fa l'operazione e i messaggi passano comunque dal controllo | Fa risparmiare clic a chi è al banco con la fila |
+| **In arrivo** | Solo i messaggi nuovi, da smistare | Legge il messaggio intero e quello che Claude ne ha capito (codice fiscale, NRE, problemi), poi clicca l'azione proposta. Il resto del lavoro si fa nelle altre voci | Centralizza l’ingresso di tutte le richieste (WhatsApp, app, link) in un solo posto, già lette e smistate da Claude: un aiuto al farmacista, che risparmia tempo |
+| **Ordini** | Una board unica, dalla ricetta alla porta di casa: *Da verificare*, *Da pagare*, *In preparazione*, *Pronti al banco*, *Consegne* | Verifica la ricetta, mette il totale, manda il link di pagamento, segna pronto, affida al fattorino o al rider. Nella stessa board ci sono i ritiri DPC, i pacchetti mensili, i farmaci che mancavano e il click & collect | Rendere più snella l'esperienza del paziente: manda la ricetta in chat, paga dal link e ritira quando è pronta o la riceve a casa, senza code né passaggi a vuoto |
+| **Consulti** | Le domande per il farmacista: interazioni, dosi dimenticate, sintomi | Legge la domanda, risponde con le frasi pronte o richiama. Il contesto del paziente è a portata di mano | Rendere più snella l'esperienza del paziente: chiede al proprio farmacista per messaggio, senza venire in farmacia o telefonare, e riceve una risposta firmata |
+| **Prestazioni** | Chi passa al banco oggi e domani: vaccini, ECG, screening, test, ritiri con orario | Conferma le prenotazioni, chiede il certificato, segna «fatto». A ogni visita trova un prodotto senza ricetta da suggerire a voce | Ogni prestazione è pagata (6,70 € l’antinfluenzale, 10,40 € l’anti-Covid) e ogni visita è un’occasione di vendita al banco |
+| **Pazienti** *(Gestione)* | I cronici, i pacchetti mensili, i sospesi, i pazienti passati dalla ASL | Manda i promemoria «sta per finire», segue la presa in carico degli ex ASL, decide se un pacchetto va in DPC o dalla farmacia guardando quanto rende | Fidelizzazione: un cronico torna ogni mese per anni. Il promemoria evita che compri altrove; un pacchetto in DPC vale 5,74 € al mese; circa 7.400 pazienti ex ASL in Emilia-Romagna, con margine più alto della DPC |
+| **Servizi** *(Gestione)* | Le prestazioni fatte nel mese e i compensi regionali | Prepara la distinta per la Regione con «Rendiconta» | La Regione finanzia i servizi della farmacia, ma vanno organizzati e rendicontati: se non si rendicontano, non vengono pagati |
+| **Campagne** *(Gestione)* | I messaggi della farmacia ai pazienti con il consenso | Attiva le campagne automatiche (a una data o a un gruppo, come il vaccino antinfluenzale dai 60 anni), manda quelle a mano e imposta i suggerimenti negli ordini | Vendere di più: le campagne automatiche riempiono l’agenda delle prestazioni, i suggerimenti negli ordini portano margine pieno su prodotti senza ricetta |
+| **Farmacista collegato** | Chi è al banco: nome e firma | Entra con il PIN e cambia utente. Ogni messaggio parte con la sua firma | Il paziente sa chi gli ha risposto e resta traccia di chi ha fatto cosa |
+
+## I flussi principali
+
+**Ricetta da WhatsApp, ritiro o consegna**
+
+Il paziente scrive con l'NRE, la foto del promemoria o la tessera sanitaria. In **In arrivo** clicca «Crea l'ordine». In **Ordini** l'ordine passa per queste colonne:
+1. *Da verificare*: controlla la ricetta, la disponibilità e il totale.
+2. *Da pagare*: il link di pagamento parte per messaggio.
+3. *In preparazione*: dopo il pagamento.
+4. *Pronti al banco*, oppure *Consegne*: giro del fattorino della farmacia (obbligatorio per frigo e stupefacenti) o rider di un corriere.
+
+A ogni passo Claude prepara il messaggio per il paziente.
+
+**Domanda clinica**
+
+Il messaggio arriva in **In arrivo** e il farmacista clicca «Apri come consulto». In **Consulti** scrive la risposta, partendo dalle frasi pronte, oppure richiama il paziente. Claude segnala i sintomi nuovi da richiamare subito, ma non dà consigli clinici.
+
+**Cronici e pacchetto mensile**
+
+1. In **Pazienti**, quando una terapia o un pacchetto sta per finire, parte il promemoria su WhatsApp, con un testo neutro che non nomina il farmaco.
+2. La risposta torna in **In arrivo** con l'azione giusta:
+   - «Preparamelo»: il pacchetto si prepara e il ritiro va in agenda;
+   - «Portamelo a casa»: entra nel giro dei cronici del giovedì;
+   - «Mi serve la ricetta»: messaggio per chiederla al medico;
+   - «Ne ho ancora»: il promemoria si rimanda di 7 giorni.
+3. Il pacchetto si lavora in **Ordini** come gli altri.
+
+**Farmaci in DPC e farmaci che mancavano**
+
+Il farmaco si ordina al distributore o al grossista e compare in **Ordini**, colonna *In preparazione*. Quando arriva passa in *Pronti al banco*, con «Avvisa il paziente». Se il paziente ha concordato un orario lo trova anche in **Prestazioni**, tra chi passa oggi.
+
+**Prestazioni**
+
+1. La prenotazione arriva dall'app, dal link o da WhatsApp.
+2. In **Prestazioni** si conferma, chiedendo il certificato se serve.
+3. Il giorno stesso si segna «fatto».
+4. A fine mese, in **Servizi**, si rendiconta alla Regione.
+
+**Pazienti passati dalla ASL**
+
+In **Pazienti**, con il filtro «Ex ASL», ogni paziente segue tre passi:
+1. *Da contattare*: messaggio di benvenuto;
+2. *Benvenuto inviato*: si aspetta il primo ritiro;
+3. *Seguito ogni mese*: con i promemoria.
+
+Chi non ritira da più di 40 giorni viene segnalato, con «Ricontattalo».
+
+## Dall'interprete all'app
+
+WhatsApp resterà a lungo il canale principale: per molti pazienti, gli anziani soprattutto, sarà l'unico. Il Banco digitale deve funzionare bene anche se nessuno installa l'app, e l'app arriva dopo, per chi la vuole. Quando il rapporto c'è, la farmacia propone l'app ai pazienti che tornano spesso: i cronici, chi ha un pacchetto mensile, chi assiste un genitore. Al paziente l'app dà:
+
+- le terapie e le scorte in un posto solo (il motore di Armadietto);
+- l'avviso quando un farmaco sta per finire;
+- l'ordine con l'NRE già compilato, la prenotazione delle prestazioni, la chat con la farmacia.
+
+Alla farmacia una richiesta dall'app arriva già ordinata, con tutti i dati: non serve interpretarla e non ci sono errori di lettura.
+
+## Il prezzo spinge verso l'app
+
+Gestire una chat WhatsApp costa più di gestire una richiesta dall'app, per due motivi:
+
+- **intelligenza artificiale:** ogni messaggio, foto o vocale va letto e interpretato da Claude;
+- **WhatsApp Business:** Meta fa pagare alcuni messaggi della farmacia, in particolare quelli inviati fuori dalle 24 ore dall'ultimo messaggio del paziente (promemoria, avvisi) [da verificare sul listino Meta in vigore].
+
+Per questo l'abbonamento potrebbe avere due voci:
+
+- **richieste da WhatsApp**, con un costo per conversazione o una soglia mensile inclusa;
+- **richieste dall'app**, a un costo più basso o comprese nel canone.
+
+Così la farmacia ha un motivo economico per proporre l'app al banco. Il paziente che non la vuole continua a usare WhatsApp, e la farmacia lo serve lo stesso.
+
+**Da stimare:** il costo medio di AI per conversazione (testo, foto, vocale), il costo dei messaggi WhatsApp per farmacia al mese e la quota di pazienti che passano all'app dopo 3 e 6 mesi.
 
 ## Come aprirlo
 
-Apri `index.html` nel browser. La dashboard funziona con dati di esempio. Quando la pagina è aperta come artifact su claude.ai, Claude legge i messaggi WhatsApp simulati per preparare i dati dell'ordine.
+Apri `index.html` nel browser: è un solo file, senza dipendenze, con dati di esempio (Farmacia Rossi, pazienti inventati). Si entra scegliendo il farmacista e scrivendo un PIN qualsiasi di 4 cifre. «Simula arrivo», in alto, fa arrivare messaggi, ordini, consulti e pagamenti. Aperto come artifact su claude.ai, Claude legge davvero i messaggi WhatsApp simulati e risponde in modalità agente.
 
-I compensi di DPC, pacchetti e vaccini vengono dall'accordo integrativo Emilia-Romagna 2026–2029, riassunto nel [brainstorming](../brainstorming/corrieri-e-farmacia-dei-servizi-emilia-romagna.md).
-
-## Da verificare prima del prodotto
-
-Pagamento online anticipato dei farmaci con ricetta, consegna con rider esterni e risposte scritte ai consulti: sono tra le domande per il legale elencate nel [README](../README.md).
-
-Sotto i 1440 px di larghezza la board di Ordini stringe le cinque colonne nello schermo e mette le due sottocolonne di Consegne una sopra l'altra, così a 1366 px non serve scorrere di lato.
-
-**Il messaggio di riferimento su ogni elemento.** Schede di Ordini (anche DPC, pacchetti, farmaci che mancavano e consegne), righe di Consulti, Prestazioni e Pazienti mostrano, intero e come fumetto, l'ultimo messaggio della conversazione di quell'elemento: a sinistra in azzurro se l'ha scritto il paziente, a destra in grigio se l'ha scritto la farmacia. Ogni elemento ha la sua conversazione (la chat dell'ordine o del consulto; per ritiri DPC, pacchetti, prenotazioni e farmaci che mancavano gli avvisi mandati da lì e le risposte del paziente, per esempio al promemoria del pacchetto), quindi non compare un messaggio che parla d'altro. In Pazienti il riferimento è il paziente, quindi l'ultimo messaggio in assoluto. Gli elementi senza messaggi non mostrano niente.
-
-**In arrivo essenziale.** Solo il titolo e due schede, «Da smistare» e «Smistati oggi» (niente filtri per tipo). Ogni riga ha nome, canale e ora, il messaggio del paziente intero come fumetto e un solo pulsante con l'azione proposta da Claude, non colorato. La riga di Claude compare solo quando c'è un problema (es. «Manca il codice fiscale», «Sintomo nuovo, meglio richiamare»); il resto si vede aprendo la pratica.
-
-**Tessera sanitaria e codice fiscale.** Se il paziente manda la foto della tessera o scrive il codice fiscale in chat, Claude lo legge e In arrivo lo mostra sotto il messaggio («Codice fiscale letto dalla tessera: … · NRE da cercare»). «Crea l'ordine» lo mette in *Da verificare* con la foto e il codice fiscale; se manca l'NRE il farmacista lo inserisce (15 caratteri) o lo chiede con «Chiedi l'NRE al paziente», e il link di pagamento resta bloccato finché non c'è. Se la foto è sfocata o il codice manca, la scorciatoia in In arrivo è «Chiedi di rimandare la tessera» / «Chiedi il codice fiscale» (resta disponibile anche «Crea l'ordine»); nella simulazione la nuova foto arriva dopo qualche secondo, già letta. Con Claude collegato, le foto restano lette dai dati di esempio: nel prototipo il modello riceve solo il testo.
+Il contesto normativo, la concorrenza e il modello di business sono nel [README principale](../README.md).

@@ -2,7 +2,7 @@
 
 27 novembre 2026 · Mattia De Bonis
 
-Come funziona il Banco digitale (strato sopra WhatsApp, Claude che interpreta le chat, passaggio all'app): [COME-FUNZIONA.md](COME-FUNZIONA.md).
+Come funziona il Banco digitale (strato sopra WhatsApp, Claude che interpreta le chat, passaggio all'app): [prototipo-dashboard-farmacia/README.md](prototipo-dashboard-farmacia/README.md).
 
 ## Sintesi
 
