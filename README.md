@@ -2,6 +2,8 @@
 
 27 novembre 2026 · Mattia De Bonis
 
+Come funziona il Banco digitale (strato sopra WhatsApp, Claude che interpreta le chat, passaggio all'app): [COME-FUNZIONA.md](COME-FUNZIONA.md).
+
 ## Sintesi
 
 La proposta: un software in abbonamento con cui la farmacia organizza i servizi digitali da offrire ai propri pazienti, a partire dalla consegna a domicilio dei farmaci. Il modello è B2B2C: paga la farmacia, il paziente la usa gratis.
