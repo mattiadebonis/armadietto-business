@@ -1,0 +1,11 @@
+{
+ "schema_version": "1",
+ "generated_at": "2026-07-20T09:07:03Z",
+ "source_file": "confezioni_fornitura.csv",
+ "products": "12501",
+ "packages": "158264",
+ "ingredients": "16471",
+ "searchable_products": "12493",
+ "shards": 200,
+ "source": "confezioni_fornitura.csv (AIFA), via armadietto-ios catalog.sqlite"
+}
