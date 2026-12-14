@@ -1079,6 +1079,25 @@ body.cb-on .toast{position:fixed;left:50%;right:auto;top:auto;bottom:24px;transf
 .mc-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;gap:4px;min-width:300px;padding:6px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.14)}
 .mc-mi{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border:0;border-radius:10px;background:none;font:inherit;color:inherit;cursor:pointer}
 .mc-mi:hover,.mc-mi:focus-visible{background:var(--surface-2)}.mc-mi span{font-size:13px;color:var(--fg-2)}
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.mp-card{display:flex;flex-direction:column;gap:14px;padding:16px 18px}.mp-card.on{border-color:var(--accent)}
+.mp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.mp-top h3{margin:0;font-size:16px;line-height:1.3}
+.mp-sum{display:flex;flex-direction:column;align-items:flex-end;text-align:right;flex:0 0 auto}.mp-sum b{font-size:16px}.mp-sum span{font-size:12px;color:var(--muted)}
+.mp-lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.mp-sigs ul,.mp-plan ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px}
+.mp-sigs li{line-height:1.45}.mp-sigs .mp-chip{margin-right:6px}.mp-src{color:var(--muted);font-size:12px}
+.mp-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--surface-2);color:var(--fg-2)}
+.mp-chip.mp-rec,.mp-chip.mp-won{background:var(--accent-soft);color:var(--accent-fg)}.mp-chip.mp-cab,.mp-chip.mp-dev,.mp-chip.mp-mar{background:var(--info-bg);color:var(--info-fg)}.mp-chip.mp-ext{background:var(--violet-bg);color:var(--violet-fg)}
+.mp-plan li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--surface-2)}.mp-plan li.ok{opacity:.75}
+.mp-n{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surface);border:1px solid var(--line-2)}.mp-plan li.ok .mp-n{background:var(--accent-soft);color:var(--accent-fg);border-color:transparent}
+.mp-st{display:flex;flex-direction:column;gap:2px;flex:1}.mp-st .muted{font-size:12.5px}
+.mp-acts{display:flex;align-items:center;gap:14px;margin-top:auto}.mp-none{padding:14px 18px}.mp-more{margin-top:12px}
+.mp-ai{display:flex;flex-direction:column;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}.mp-ai>p{margin:0;font-size:13.5px}.mp-aih{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mp-vars{display:grid;gap:8px}.mp-var{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);font:inherit;font-size:13.5px;color:var(--fg);cursor:pointer}
+.mp-var.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.mp-va{font-size:12px;font-weight:600;color:var(--accent-fg)}
+.mp-chk{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}.mp-chk li{display:flex;gap:8px;align-items:flex-start}.mp-chk li>span:first-child{flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700}
+.mp-chk .ok>span:first-child{background:var(--accent-soft);color:var(--accent-fg)}.mp-chk .no>span:first-child{background:var(--warn-bg);color:var(--warn-fg)}.mp-chk .no{color:var(--warn-fg)}.mp-tip{display:block;color:var(--fg-2);font-size:12.5px}
+.mk-pt{margin:0;padding:10px 12px 8px;font-size:13px;line-height:1.4}
 .mc-sug{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;flex-wrap:wrap}.mc-sug+.card{margin-top:12px}.mc-sug>div{display:flex;flex-direction:column;gap:2px}
 .mc-kx b{color:var(--accent-fg,var(--accent))}
 .mc-nm{font-weight:600;color:var(--fg);text-decoration:none;text-align:left}.mc-nm:hover{text-decoration:underline}
@@ -4466,7 +4485,7 @@ function mkWizard() {
       h('label', { class: 'cb-sw' }, h('input', { type: 'checkbox', role: 'switch', checked: W.pacing, on: { change: (e) => { W.pacing = e.target.checked; render(); } } }), h('span', null, h('b', null, 'Smart Pacing'), ' (consigliato)')),
       W.pacing ? h('ul', { class: 'cb-ul' }, h('li', null, 'Mette in pausa gli annunci quando la ' + (cabOf((SVX[W.svc] || {}).cab) || { name: 'cabina' }).name.toLowerCase() + ' è occupata oltre l’85% nei prossimi 7 giorni' + (SVC[W.svc].dev ? ', o quando non ci sono ' + mcLow(SVC[W.svc].short) + ' liberi' : '') + '.'), h('li', null, 'Li riattiva da sola appena si liberano posti.')) : h('p', { class: 'muted' }, 'Senza Smart Pacing gli annunci girano anche con la cabina piena.'));
   }
-  const save = (st) => { const A = S.ads, c = W.id ? A.campaigns.find((x) => x.id === W.id) : null, d = { svc: W.svc, km: W.km, age: [...W.age], ch: { ...W.ch }, budget: W.budget, pacing: W.pacing, photo: W.photo };
+  const save = (st) => { const A = S.ads, c = W.id ? A.campaigns.find((x) => x.id === W.id) : null, d = { svc: W.svc, km: W.km, age: [...W.age], ch: { ...W.ch }, budget: W.budget, pacing: W.pacing, photo: W.photo, copy: W.copy ? { ...W.copy } : null, ab: W.ab };
     if (c) Object.assign(c, d, st === 'attiva' && c.st === 'bozza' ? { st, from: 29 } : {}); else A.campaigns.push(Object.assign({ id: 'k' + (A.campaigns.length + 1) + Date.now().toString(36).slice(-3), st, from: st === 'bozza' ? null : 29, book: 0 }, d));
     S.mk.wiz = null; S.mk.tab = 'pan'; render(); toast(st === 'bozza' ? 'Bozza salvata' : 'Campagna pubblicata (simulato: nel prototipo non parte nessun annuncio)'); };
   const can = W.ch.meta || W.ch.google;
@@ -5220,7 +5239,145 @@ function agSimCons() {
     h('label', { class: 'cd-a-lbl', for: 'tdraft' }, 'La tua risposta a ' + firstName(q.patient)), h('p', { class: 'ag-note' }, '✦ Domanda preparata dall’agente: cambiala se serve. La mandi tu.'),
     h('textarea', { id: 'tdraft', class: 'cd-a f-reply-ta', value: S.todoDraft, on: { input: (e) => { S.todoDraft = e.target.value; } } }),
     h('div', { class: 'bar', style: 'justify-content:flex-end' }, h('button', { class: 'btn pri', type: 'button', on: { click: send } }, 'Invia la domanda'))); }; }
-window.__bd = { S, cfCk, cfCheck, eanCk, ean13, eanBits, c128Bits, c128Vals, C128, qrMatrix, adsPacing, mkOcc, cabItems, mcAud, mcRes, mcPop, mcChan, mcExtra, mcBad, render: () => render() };
+/* ===== Marketing assistito: proposte della settimana e testi degli annunci scritti dall'assistente =====
+   Una proposta per servizio: raccoglie tutti i segnali che la sostengono (interni ed esterni) e un piano di uno o più passi.
+   Regola: prima i pazienti che la farmacia ha già (messaggi, senza spesa), poi gli annunci. Niente parte senza ok. */
+S.mk.skip = {}; S.mk.act = {}; S.mk.more = false;
+S.ads.near = 'Piazza San Carlo';
+/* segnali esterni e di stagione per mese (0 = gennaio). Nel prototipo sono dati simulati, la fonte è dichiarata */
+const MK_EXT = {
+  11: [['influenza', 'Territorio', 'Sindromi simil-influenzali in salita in Piemonte da 3 settimane', 'RespiVirNet, ISS · simulato'],
+    ['covid', 'Territorio', 'Casi respiratori in aumento: è il periodo del richiamo per gli over 60', 'RespiVirNet, ISS · simulato'],
+    ['holterP', 'Stagione', 'Con il freddo la pressione tende a salire: buon momento per un controllo', 'calendario della prevenzione']],
+  8: [['ecg', 'Stagione', 'Settembre è il mese del cuore', 'calendario della prevenzione'], ['holterC', 'Stagione', 'Settembre è il mese del cuore', 'calendario della prevenzione']],
+  10: [['hba1c', 'Stagione', 'Il 14 novembre è la Giornata mondiale del diabete', 'calendario della prevenzione']],
+  6: [['holterP', 'Territorio', 'Ondata di calore prevista: sbalzi di pressione negli over 55', 'Bollettino ondate di calore · simulato']]
+};
+const MK_AGE = { influenza: [60, 99], covid: [60, 99], holterP: [55, 90], holterC: [55, 90], ecg: [50, 90], hba1c: [45, 85], test: [40, 85], derma: [30, 80] };
+const mkRange = (v) => { const r = (x) => Math.max(5, Math.round(x / 5) * 5); return '€ ' + r(v * 0.8) + '–' + r(v * 1.15); };
+const mkRec = (c, d) => c.ago == null ? !!c.fresh : c.ago <= d;
+/* tasso di prenotazione dell'ultima campagna messaggi dello stesso tipo, per stimare */
+function mkRate(kind) {
+  const c = S.mc.camps.filter((x) => x.st === 'inviata' && x.kind === kind && x.res && x.ago != null).sort((a, b) => a.ago - b.ago)[0];
+  if (!c) return null; const X = mcRes(c); return { c, r: X.tot.sent ? X.tot.book / X.tot.sent : 0 };
+}
+/* tutti i segnali di un servizio: ognuno con etichetta, dettaglio e, se c'è, la fonte */
+function mkSignals(k) {
+  const s = SVC[k], u = anU(k), o = mkOcc(k), out = [], rm = mcRecM(k), sh = mcLow(s.short);
+  const nRec = rm && SVX[k] ? mcAud({ kind: 'richiamo', svc: k, ch: 'wa', filt: { months: rm, never: false, age: [18, 99], vis: 0 }, freq: S.mc.freq, ctrl: S.mc.ctrl }).dest : 0;
+  if (nRec >= 5 && !S.mc.camps.some((c) => c.svc === k && c.kind === 'richiamo' && mkRec(c, 90))) out.push({ k: 'rec', l: 'Richiami scaduti', d: nRec + ' pazienti hanno fatto ' + sh + ' più di ' + rm + ' mesi fa, hanno il consenso ai promemoria e usano WhatsApp', n: nRec });
+  if (o.cab && o.pct < 50 && !o.devOut) out.push({ k: 'cab', l: 'Cabina libera', d: o.cab + ' è occupata al ' + o.pct + '% nei prossimi 7 giorni' });
+  if (o.tot && !o.devOut && o.free === o.tot) out.push({ k: 'dev', l: 'Macchinari fermi', d: 'Tutti i ' + o.tot + ' apparecchi sono liberi questa settimana' });
+  const paid = Object.keys(SVC).filter((x) => !SVC[x].fee && anU(x).unit > 0).map((x) => anU(x).perH).sort((a, b) => b - a);
+  if (!s.fee && u.unit > 0 && u.perH >= paid[Math.floor(paid.length / 3)]) out.push({ k: 'mar', l: 'Margine alto', d: 'Ti restano € ' + fmtEur(u.perH) + ' per ora di cabina, tra i più alti dei tuoi servizi' });
+  (MK_EXT[F_BASE.getMonth()] || []).filter((e) => e[0] === k).forEach((e) => out.push({ k: 'ext', l: e[1], d: e[2], src: e[3] }));
+  const won = S.mc.camps.filter((c) => c.svc === k && c.st === 'inviata' && c.res && c.ago != null).map((c) => ({ c, X: mcRes(c) })).filter((x) => x.X.has && x.X.xEur > 50).sort((a, b) => b.X.xEur - a.X.xEur)[0];
+  if (won) out.push({ k: 'won', l: 'Ha già funzionato', d: '«' + mcName(won.c) + '» del ' + mcDate(won.c.ago) + ' ha portato € ' + fmtEur(won.X.xEur) + ' in più del gruppo di controllo' });
+  return out;
+}
+/* il piano: solo i passi che i segnali giustificano */
+function mkPlan(k) {
+  const G = mkSignals(k), has = (x) => G.some((g) => g.k === x), s = SVC[k], rev = mcRev(k), steps = [], age = MK_AGE[k] || [40, 85];
+  if (!rev) return null;
+  if (has('rec')) { const A = mcAud({ kind: 'richiamo', svc: k, ch: 'wa', filt: { months: mcRecM(k), never: false, age: [18, 99], vis: 0 }, freq: S.mc.freq, ctrl: S.mc.ctrl }), R = mkRate('richiamo'), b = Math.max(1, Math.round(A.dest * (R ? R.r : 0.08)));
+    if (A.dest) steps.push({ t: 'rec', l: 'Richiamo su WhatsApp a ' + A.dest + ' pazienti', sp: 0, b, eur: b * rev, kind: 'richiamo', go: () => mcWizOpen(null, { kind: 'richiamo', svc: k, ch: 'wa', msg: mcTpl('richiamo'), step: 3 }) }); }
+  if ((has('ext') || has('cab')) && !S.mc.camps.some((c) => c.svc === k && c.kind === 'promo' && mkRec(c, 60))) {
+    const filt = { months: 0, never: true, age, vis: 0 }, A = mcAud({ kind: 'promo', svc: k, ch: 'both', filt, freq: S.mc.freq, ctrl: S.mc.ctrl }), R = mkRate('promo'), b = Math.max(1, Math.round(A.dest * (R ? R.r : 0.05)));
+    if (A.dest >= 20) steps.push({ t: 'promo', l: 'Messaggio a ' + A.dest + ' pazienti ' + mcAgeL(age) + ' che non l’hanno mai fatto', sp: 0, b, eur: b * rev, kind: 'promo', go: () => mcWizOpen(null, { kind: 'promo', svc: k, ch: 'both', filt: { ...filt, age: [...age] }, msg: mcTpl('promo'), step: 3 }) }); }
+  if (has('cab') && !s.fee && anU(k).unit > 0 && !S.ads.campaigns.some((c) => c.svc === k) && (has('mar') || has('ext') || has('won'))) {
+    const D = mkData(), roas = D.tot.spend ? D.tot.eur / D.tot.spend : 2, sp = 70, eur = sp * roas;
+    steps.push({ t: 'ad', l: 'Annuncio su Meta e Google per 14 giorni, entro 3 km', sp, b: Math.max(1, Math.round(eur / rev)), eur, kind: 'ad', go: () => mkWizOpen(null, { svc: k, budget: 5, age: [...age], step: 3 }) }); }
+  if (!steps.length || G.length < 2 && !has('rec')) return null;
+  return { k, G, steps, eur: steps.reduce((t, x) => t + x.eur, 0), sp: steps.reduce((t, x) => t + x.sp, 0) };
+}
+/* un passo è fatto quando, dopo l'avvio del piano, è partita una campagna di quel tipo sul servizio (le bozze non contano) */
+function mkStepDone(a, st) {
+  return st.kind === 'ad' ? S.ads.campaigns.some((c) => !a.ads.has(c.id) && c.svc === a.k && c.st !== 'bozza')
+    : S.mc.camps.some((c) => !a.mc.has(c.id) && c.svc === a.k && c.kind === st.kind && c.st !== 'bozza');
+}
+function mkProps() {
+  const fresh = Object.keys(SVC).filter((k) => !S.mk.skip[k] && !S.mk.act[k]).map(mkPlan).filter(Boolean);
+  const act = Object.values(S.mk.act).map((a) => ({ ...a.plan, act: a, done: a.plan.steps.map((st) => mkStepDone(a, st)) })).filter((p) => p.done.some((x) => !x));
+  return [...act, ...fresh.sort((a, b) => b.eur - a.eur)];
+}
+function mkStart(p, i) {
+  if (!S.mk.act[p.k]) S.mk.act[p.k] = { k: p.k, plan: p, mc: new Set(S.mc.camps.map((c) => c.id)), ads: new Set(S.ads.campaigns.map((c) => c.id)) };
+  p.steps[i].go();
+}
+function mkPropCard(p) {
+  const done = p.done || p.steps.map(() => false), next = done.findIndex((x) => !x);
+  return h('article', { class: 'card mp-card' + (p.act ? ' on' : ''), 'aria-label': 'Proposta: ' + SVC[p.k].name },
+    h('div', { class: 'mp-top' }, h('h3', null, SVC[p.k].name), h('div', { class: 'mp-sum' }, h('b', null, mkRange(p.eur)), h('span', null, p.sp ? 'stimati, spesa € ' + p.sp : 'stimati, senza spesa'))),
+    h('div', { class: 'mp-sigs' }, h('span', { class: 'mp-lbl' }, 'Perché adesso'),
+      h('ul', null, p.G.map((g) => h('li', null, h('span', { class: 'mp-chip mp-' + g.k }, g.l), h('span', null, g.d, g.src ? h('span', { class: 'mp-src' }, ' · ' + g.src) : null))))),
+    h('div', { class: 'mp-plan' }, h('span', { class: 'mp-lbl' }, p.steps.length > 1 ? 'Il piano, in quest’ordine' : 'Il piano'),
+      h('ol', null, p.steps.map((st, i) => h('li', { class: done[i] ? 'ok' : '' }, h('span', { class: 'mp-n', 'aria-hidden': 'true' }, done[i] ? '✓' : String(i + 1)),
+        h('span', { class: 'mp-st' }, h('span', null, st.l), h('span', { class: 'muted' }, (done[i] ? 'partito · ' : '') + (st.sp ? 'spesa € ' + st.sp : 'senza spesa') + ' · circa ' + st.b + (st.b === 1 ? ' prenotazione' : ' prenotazioni'))),
+        !done[i] && i !== next ? h('button', { class: 'linkbtn', type: 'button', on: { click: () => mkStart(p, i) } }, 'Rivedi') : null)))),
+    h('div', { class: 'mp-acts' }, h('button', { class: 'btn pri', type: 'button', on: { click: () => mkStart(p, next) } }, done.some(Boolean) ? 'Continua: passo ' + (next + 1) : 'Rivedi e lancia'),
+      p.act ? null : h('button', { class: 'linkbtn', type: 'button', on: { click: () => { S.mk.skip[p.k] = true; render(); toast('Proposta nascosta per questa settimana'); } } }, 'Non ora')));
+}
+function mkPropSec() {
+  const P = mkProps(), N = 3, vis = S.mk.more ? P : P.slice(0, N);
+  return fSec('Proposte della settimana', 'Per ogni servizio il Banco mette insieme i segnali che contano: cabina, margini, richiami, stagione, territorio e campagne passate. Prima i pazienti che hai già, poi gli annunci. Niente parte senza il tuo ok.',
+    P.length ? h('div', null, h('div', { class: 'mp-grid' }, vis.map(mkPropCard)),
+      P.length > N ? h('button', { class: 'linkbtn mp-more', type: 'button', 'aria-expanded': String(!!S.mk.more), on: { click: () => { S.mk.more = !S.mk.more; render(); } } }, S.mk.more ? 'Mostra meno' : 'Mostra altre ' + (P.length - N)) : null)
+      : h('div', { class: 'card mp-none' }, h('span', { class: 'muted' }, 'Per questa settimana nessuna proposta: la cabina è piena o le campagne utili sono già partite.')));
+}
+{ const o = mkPan; mkPan = function () { const out = o(); out.forEach((x) => { const s = x && x.querySelector && x.querySelector('.mc-sug'); if (s) s.remove(); }); out.unshift(mkPropSec()); return out; }; }
+
+/* --- testi degli annunci: tre varianti già controllate, modificabili --- */
+function mkCopies(k, near, alt) {
+  const s = SVC[k] || {}, sh = s.short || '', m = s.mins || 15, ref = s.tele ? 'Referto del cardiologo a distanza' : 'Fatto dal farmacista, in pochi minuti', nr = near || S.ads.near;
+  const V = alt ? [
+    ['Senza attese', sh + ' in farmacia, quando vuole lei', 'Sceglie online giorno e orario. Bastano ' + m + ' minuti in Farmacia Rossi.'],
+    ['Vicino a te', sh + ' vicino a ' + nr, 'Farmacia Rossi, ' + MK_ADDR + '. Prenota in un minuto dal telefono.'],
+    ['Il servizio', sh + ': ' + mcLow(ref), 'Un controllo in più per la sua salute, vicino a casa e su prenotazione.']]
+    : [
+    ['Senza attese', sh + ' in farmacia, senza liste d’attesa', 'Prenoti online l’orario che preferisce: ' + m + ' minuti in Farmacia Rossi.'],
+    ['Vicino a te', sh + ' a 2 minuti da ' + nr, 'Farmacia Rossi, ' + MK_ADDR + '. Scelga il giorno e prenoti in un minuto.'],
+    ['Il servizio', ref + ': ' + mcLow(sh) + ' in farmacia', 'Un controllo semplice per la sua salute, su prenotazione e senza attese.']];
+  return V.map(([a, t, x], i) => ({ i, a, h: t, t: x, svc: k }));
+}
+/* controlli sul testo: regole degli annunci sanitari e codice deontologico */
+const MK_RULES = [
+  ['pers', 'Non parla al lettore di una sua malattia', /\b(soffr\w*|hai|ha|sei|è)\b[^.?!]{0,25}(iperten|diabet|malat|cardiopat|obes|ansi[ao]|depress|colesterolo alto|pressione alta)|\b(il tuo|la tua|i tuoi|le tue|il suo|la sua)\s+(diabete|ipertensione|malattia|cuore malato|colesterolo alto|pressione alta)/i,
+    'Meta e Google rifiutano gli annunci che presumono una condizione di salute di chi legge (attributi personali). Prova: «Controlla la pressione in farmacia».'],
+  ['prom', 'Nessuna promessa di risultato o di guarigione', /guari|garantit|risultat\w* sicur|definitiv|miracol|elimina|100\s?%/i, 'Il codice deontologico non permette di promettere risultati.'],
+  ['tono', 'Tono informativo, senza superlativi o allarmi', /\b(il migliore|i migliori|la migliore|unic[oa] in|urgente|non aspettare|rischi la vita|pericol\w*|subito prima che)\b|!{2,}/i, 'Meglio un registro sobrio: niente superlativi né paura.']
+];
+const mkGuard = (txt) => MK_RULES.map(([k, l, re, tip]) => ({ k, l, ok: !re.test(txt || ''), tip }));
+{ const o = mkWizOpen; mkWizOpen = function (c, pre) { o(c); const W = S.mk.wiz; if (!W) return; if (pre) Object.assign(W, pre);
+  W.alt = false; W.copy = c && c.copy ? { ...c.copy } : mkCopies(W.svc)[0]; W.ab = c ? c.ab !== false : true; W.edited = !!(c && c.copy); render(); }; }
+{ const o = mkAd; mkAd = function (W, fmt) { const el = o(W, fmt), C = W.copy; if (!C) return el;
+  if (fmt === 'g') { const k = el.children; if (k[1]) k[1].textContent = C.h; if (k[2]) k[2].textContent = C.t + (W.price && cabPrice(W.svc) ? ' Prezzo € ' + fmtEur(cabPrice(W.svc)) + '.' : ''); return el; }
+  const t1 = el.querySelector('.mk-t1'); if (t1) t1.textContent = C.h; el.insertBefore(h('p', { class: 'mk-pt' }, C.t), el.firstChild); return el; }; }
+{ const o = mkWizard; mkWizard = function () {
+  const W = S.mk.wiz; if (W && (!W.copy || (W.copy.svc !== W.svc && !W.edited))) W.copy = mkCopies(W.svc, null, W.alt)[W.copy ? W.copy.i || 0 : 0];
+  const el = o(); if (!W) return el;
+  if (W.step === 4 && W.copy && mkGuard(W.copy.h + ' ' + W.copy.t).some((g) => !g.ok)) { const pb = el.querySelector('.cb-acts .btn.pri'); if (pb) { pb.disabled = true; pb.title = 'Il testo dell’annuncio non passa i controlli: correggilo al passo 3'; }
+    const wb = el.querySelector('.mk-wb'); if (wb) wb.prepend(h('p', { class: 'mk-note' }, 'Il testo dell’annuncio non passa i controlli: torna al passo 3 per correggerlo. Puoi salvarlo come bozza.')); }
+  if (W.step !== 3) return el;
+  const cf = el.querySelector('.mk-cf'); if (!cf) return el;
+  const V = mkCopies(W.svc, null, W.alt), G = mkGuard(W.copy.h + ' ' + W.copy.t), bad = G.filter((g) => !g.ok);
+  const pick = h('div', { class: 'mp-vars', role: 'radiogroup', 'aria-label': 'Variante del testo' }, V.map((v) => { const on = !W.edited && W.copy.h === v.h;
+    return h('button', { type: 'button', role: 'radio', 'aria-checked': String(on), class: 'mp-var' + (on ? ' on' : ''), on: { click: () => { W.copy = { ...v }; W.edited = false; render(); } } }, h('span', { class: 'mp-va' }, v.a), h('b', null, v.h), h('span', { class: 'muted' }, v.t)); }));
+  const hIn = h('input', { value: W.copy.h, 'aria-label': 'Titolo', maxlength: '60', on: { change: (e) => { W.copy = { ...W.copy, h: e.target.value }; W.edited = true; render(); } } });
+  const tIn = h('textarea', { rows: '2', 'aria-label': 'Testo', maxlength: '160', on: { change: (e) => { W.copy = { ...W.copy, t: e.target.value }; W.edited = true; render(); } } }, W.copy.t);
+  const near = h('input', { value: S.ads.near, 'aria-label': 'Punto di riferimento vicino alla farmacia', on: { change: (e) => { S.ads.near = e.target.value.trim() || 'Piazza San Carlo'; if (!W.edited) W.copy = mkCopies(W.svc, null, W.alt)[W.copy.i || 0]; render(); } } });
+  const chk = h('ul', { class: 'mp-chk', 'aria-label': 'Controlli sul testo' }, G.map((g) => h('li', { class: g.ok ? 'ok' : 'no' }, h('span', { 'aria-hidden': 'true' }, g.ok ? '✓' : '!'), h('span', null, g.l, g.ok ? null : h('span', { class: 'mp-tip' }, g.tip)))));
+  const box = h('div', { class: 'mp-ai' },
+    h('div', { class: 'mp-aih' }, h('b', null, 'Testo dell’annuncio'), h('button', { class: 'linkbtn', type: 'button', on: { click: () => { W.alt = !W.alt; W.edited = false; W.copy = mkCopies(W.svc, null, W.alt)[W.copy.i || 0]; render(); } } }, 'Altre proposte')),
+    h('p', { class: 'muted' }, 'L’assistente scrive tre varianti a partire dal servizio e dalla posizione della farmacia. Scegline una o correggila.'), pick,
+    h('label', { class: 'cb-q' }, h('span', null, 'Titolo'), hIn), h('label', { class: 'cb-q' }, h('span', null, 'Testo'), tIn),
+    h('label', { class: 'cb-q' }, h('span', null, 'Punto di riferimento vicino alla farmacia'), near), chk,
+    h('label', { class: 'cb-sw' }, h('input', { type: 'checkbox', role: 'switch', checked: W.ab, on: { change: (e) => { W.ab = e.target.checked; render(); } } }),
+      h('span', null, h('b', null, 'Prova tutte e tre le varianti'), ' (consigliato): per 48 ore il budget si divide in tre, poi resta solo quella con il costo per prenotazione più basso')));
+  cf.insertBefore(box, cf.firstChild);
+  const note = cf.querySelector('.mk-note'); if (note) note.textContent = 'Logo, prezzo, indirizzo e «Prenota ora» si riempiono da soli. Il testo passa dai controlli qui sopra prima di partire.';
+  if (bad.length) { const nx = el.querySelector('.cb-acts .btn.pri'); if (nx) { nx.disabled = true; nx.title = 'Correggi il testo prima di andare avanti'; } }
+  return el; }; }
+window.__bd = { mkProps, mkGuard, mkCopies, S, cfCk, cfCheck, eanCk, ean13, eanBits, c128Bits, c128Vals, C128, qrMatrix, adsPacing, mkOcc, cabItems, mcAud, mcRes, mcPop, mcChan, mcExtra, mcBad, render: () => render() };
 seedInbox();render();
 (async () => {
   try {
